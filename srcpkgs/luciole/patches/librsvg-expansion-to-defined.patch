@@ -1,0 +1,14 @@
+Treat librsvg headers as system headers so their macro expansions do not
+trip Luciole's -Werror=expansion-to-defined.
+
+--- a/meson.build
++++ b/meson.build
+@@ -299,7 +299,7 @@
+     'src/imaging/svg_rasterizer.cpp',
+   ),
+   include_directories: src_inc,
+-  dependencies: [fs_dep, noctalia_ui_dep, gdk_pixbuf, libpng, dependency('librsvg-2.0')],
++  dependencies: [fs_dep, noctalia_ui_dep, gdk_pixbuf, libpng, dependency('librsvg-2.0', include_type: 'system')],
+ )
+ imaging_dep = declare_dependency(link_with: imaging_lib, include_directories: src_inc,
+   dependencies: [fs_dep, noctalia_ui_dep, gdk_pixbuf],
