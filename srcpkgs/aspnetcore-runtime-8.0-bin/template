@@ -1,0 +1,23 @@
+# Template file for 'aspnetcore-runtime-8.0-bin'
+pkgname=aspnetcore-runtime-8.0-bin
+version=8.0.34
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+depends="dotnet-host-bin ca-certificates libicu79 libssl3 mit-krb5-libs tzdata zlib"
+short_desc="Microsoft ASP.NET Core 8 Runtime (prebuilt)"
+maintainer="santakameow <sakanai@cum.army>"
+license="MIT"
+homepage="https://dotnet.microsoft.com/"
+changelog="https://github.com/dotnet/core/releases/tag/v${version}"
+distfiles="https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/${version}/aspnetcore-runtime-${version}-linux-x64.tar.gz"
+checksum=bc67c9341b4df0b4d3e3f0d71682e09af226afe61a4fa316d8b2a7a7eb44fe4f
+nostrip=yes
+
+do_install() {
+	vmkdir usr/lib/dotnet
+	vcopy host usr/lib/dotnet
+	vcopy shared usr/lib/dotnet
+	vlicense LICENSE.txt
+	vlicense ThirdPartyNotices.txt
+}

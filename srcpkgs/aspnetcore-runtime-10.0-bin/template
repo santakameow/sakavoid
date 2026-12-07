@@ -1,0 +1,43 @@
+# Template file for 'aspnetcore-runtime-10.0-bin'
+pkgname=aspnetcore-runtime-10.0-bin
+version=10.0.15
+revision=2
+archs="x86_64"
+create_wrksrc=yes
+# These libraries are loaded at runtime rather than linked directly.
+depends="dotnet-host-bin>=${version}_${revision} ca-certificates libicu79 libssl3
+ mit-krb5-libs tzdata zlib"
+short_desc="Microsoft ASP.NET Core 10 Runtime (prebuilt)"
+maintainer="santakameow <sakanai@cum.army>"
+license="MIT"
+homepage="https://dotnet.microsoft.com/"
+changelog="https://github.com/dotnet/core/releases/tag/v${version}"
+# The ASP.NET Core archive includes the .NET runtime and the dotnet host.
+distfiles="https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/${version}/aspnetcore-runtime-${version}-linux-x64.tar.gz"
+checksum=029d600b47d8e1676fbb652b8d1564bc76167bbbac5b8c3004a2bd3c33e55ee5
+nostrip=yes
+
+do_install() {
+	vinstall dotnet 755 usr/lib/dotnet
+	vcopy host usr/lib/dotnet
+	vcopy shared usr/lib/dotnet
+	vmkdir usr/bin
+	ln -s ../lib/dotnet/dotnet "${DESTDIR}/usr/bin/dotnet"
+
+	printf '%s\n' /usr/lib/dotnet > install_location_x64
+	vinstall install_location_x64 644 etc/dotnet
+	vlicense LICENSE.txt
+	vlicense ThirdPartyNotices.txt
+}
+
+dotnet-host-bin_package() {
+	short_desc="Microsoft .NET launcher (prebuilt)"
+	conf_files="/etc/dotnet/install_location_x64"
+	pkg_install() {
+		vmove usr/lib/dotnet/dotnet
+		vmove usr/bin/dotnet
+		vmove etc/dotnet/install_location_x64
+		vlicense "${wrksrc}/LICENSE.txt"
+		vlicense "${wrksrc}/ThirdPartyNotices.txt"
+	}
+}
