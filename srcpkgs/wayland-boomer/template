@@ -1,0 +1,24 @@
+# Template file for 'wayland-boomer'
+pkgname=wayland-boomer
+version=29102026
+revision=1
+_commit=a1b54468d665dc1492e0a52b787dffb154601b8b
+# upstream ships a prebuilt x86_64 raylib archive
+archs="x86_64"
+build_style=gnu-makefile
+make_build_target=build
+# make_build_args="GIT_COMMIT=${_commit}"
+hostmakedepends="clang"
+makedepends="glfw-devel"
+short_desc="Wayland alternative to Tsoding's X11 boomer"
+maintainer="santakameow <sakanai@cum.army>"
+license="MIT"
+homepage="https://github.com/lsck0/wayland-boomer"
+distfiles="https://github.com/lsck0/${pkgname}/archive/${_commit}.tar.gz"
+checksum=a655ea20dde878cde1108109bf04fbd94d2d9219b064cbe32bc768344ee63808
+
+do_install() {
+	vbin wayland-boomer
+	vman man/wayland-boomer.1
+	vlicense LICENSE.md
+}
